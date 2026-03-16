@@ -4,14 +4,17 @@ Statistical helpers for weather datasets.
 Provides the `WeatherStats` class which computes descriptive statistics
 for numeric columns in a `WeatherDataset`.
 """
-from typing import Iterator
-
-import pandas as pd
-from typing import Optional
 from weather_stats.dataset import WeatherDataset
-import logging
+from typing import Iterator, Optional
 
+import logging
 logger = logging.getLogger(__name__)
+
+from pyspark.sql.functions import mean as spark_mean, median as spark_median, min as spark_min, max as spark_max, \
+    stddev as spark_stddev, mode as spark_mode
+from pyspark.sql import SparkSession, DataFrame
+spark = SparkSession.builder.getOrCreate()
+
 
 class WeatherStats:
     """
@@ -20,13 +23,15 @@ class WeatherStats:
     The class caches the underlying DataFrame for repeated computations.
 
     Example:
-        >>> import pandas as pd
-        >>> from weather_stats.dataset import WeatherDataset
-        >>> df = pd.DataFrame({"UT_temp_mean": [10, 20, 30]})
+        >>> df = spark.createDataFrame([
+        ...     {"DATE": "20200101", "UT_temp_mean": 30},
+        ...     {"DATE": "20200102", "UT_temp_mean": 40},
+        ...     {"DATE": "20200103", "UT_temp_mean": 50},
+        ... ])
         >>> dataset = WeatherDataset(df)
         >>> stats = WeatherStats(dataset)
         >>> stats.mean("UT_temp_mean")
-        20.0
+        40.0
     """
 
     def __init__(self, dataset: WeatherDataset):
@@ -39,7 +44,7 @@ class WeatherStats:
         self._dataset = dataset
         self._data = dataset.get_data()
 
-    def mean(self, column: str, data: Optional[pd.DataFrame] = None) -> float:
+    def mean(self, column: str, data: Optional[DataFrame] = None) -> float:
         """
         Compute the mean of a column.
 
@@ -52,11 +57,11 @@ class WeatherStats:
         """
         self._validate_column(column, data)
         df = data if data is not None else self._data
-        mean = df[column].mean()
+        mean = df.select(spark_mean(column)).collect()[0][0]
         logger.debug(f"{column}: {mean}")
         return mean
 
-    def median(self, column: str, data: Optional[pd.DataFrame] = None) -> float:
+    def median(self, column: str, data: Optional[DataFrame] = None) -> float:
         """
         Compute the median of a column.
 
@@ -70,9 +75,9 @@ class WeatherStats:
         """
         self._validate_column(column, data)
         df = data if data is not None else self._data
-        return df[column].median()
+        return df.select(spark_median(column)).collect()[0][0]
 
-    def min(self, column: str, data: Optional[pd.DataFrame] = None) -> float:
+    def min(self, column: str, data: Optional[DataFrame] = None) -> float:
         """
         Compute the minimum of a column.
 
@@ -85,9 +90,9 @@ class WeatherStats:
         """
         self._validate_column(column, data)
         df = data if data is not None else self._data
-        return df[column].min()
+        return df.select(spark_min(column)).collect()[0][0]
 
-    def max(self, column: str, data: Optional[pd.DataFrame] = None) -> float:
+    def max(self, column: str, data: Optional[DataFrame] = None) -> float:
         """
         Compute the maximum of a column.
 
@@ -100,9 +105,9 @@ class WeatherStats:
         """
         self._validate_column(column, data)
         df = data if data is not None else self._data
-        return df[column].max()
+        return df.select(spark_max(column)).collect()[0][0]
 
-    def std_dev(self, column: str, data: Optional[pd.DataFrame] = None) -> float:
+    def std_dev(self, column: str, data: Optional[DataFrame] = None) -> float:
         """
         Compute the standard deviation of a column.
 
@@ -115,9 +120,9 @@ class WeatherStats:
         """
         self._validate_column(column, data)
         df = data if data is not None else self._data
-        return df[column].std()
+        return df.select(spark_stddev(column)).collect()[0][0]
 
-    def range(self, column: str, data: Optional[pd.DataFrame] = None) -> float:
+    def range(self, column: str, data: Optional[DataFrame] = None) -> float:
         """
         Compute the range of a column.
 
@@ -129,18 +134,24 @@ class WeatherStats:
             The range as a float.
 
         Example:
-                >>> import pandas as pd
-                >>> from weather_stats.dataset import WeatherDataset
-                >>> df = pd.DataFrame({"UT_temp_mean": [10, 30]})
-                >>> stats = WeatherStats(WeatherDataset(df))
-                >>> stats.range("UT_temp_mean")
-                20
+            >>> df = spark.createDataFrame([
+            ...     {"DATE": "20200101", "UT_temp_mean": 30},
+            ...     {"DATE": "20200102", "UT_temp_mean": 40},
+            ...     {"DATE": "20200103", "UT_temp_mean": 50},
+            ... ])
+            >>> stats = WeatherStats(WeatherDataset(df))
+            >>> stats.range("UT_temp_mean")
+            20
         """
         self._validate_column(column, data)
         df = data if data is not None else self._data
-        return self.max(column, df) - self.min(column, df)
+        try:
+            return self.max(column, df) - self.min(column, df)
+        except (TypeError, ValueError):
+            return float("NaN")
 
-    def mode(self, column: str, data: Optional[pd.DataFrame] = None) -> float:
+
+    def mode(self, column: str, data: Optional[DataFrame] = None) -> float:
         """
         Compute the mode of a column.
 
@@ -153,17 +164,16 @@ class WeatherStats:
         """
         self._validate_column(column, data)
         df = data if data is not None else self._data
-        modes = df[column].mode()
-        if modes.empty:
+        modes = df.select(spark_mode(column)).collect()[0][0]
+        if modes is None:
             logger.warning("No mode found for column %s (empty or all-NaN series)", column)
-            return float("nan")
+            return float("NaN")
         try:
-            return float(modes.iloc[0])
+            return float(modes)
         except (TypeError, ValueError):
-            # fallback if mode value can't be converted to float
-            return float("nan")
+            return float("NaN")
 
-    def _validate_column(self, column: str, data: Optional[pd.DataFrame] = None):
+    def _validate_column(self, column: str, data: Optional[DataFrame] = None):
         """
         Ensure the requested column exists in the dataset.
 
@@ -178,7 +188,7 @@ class WeatherStats:
             logger.error("Column %s does not exist in provided data", column)
             raise ValueError(f"Column '{column}' not found in dataset")
 
-    def temperature_summary(self, city: str, data: Optional[pd.DataFrame] = None) -> Iterator[tuple[str, float]]:
+    def temperature_summary(self, city: str, data: Optional[DataFrame] = None) -> Iterator[tuple[str, float]]:
         """
         Produce a temperature summary for a given city.
 
@@ -192,15 +202,17 @@ class WeatherStats:
             Tuples of (statistic name, value).
 
         Example:
-        >>> import pandas as pd
-        >>> from weather_stats.dataset import WeatherDataset
-        >>> df = pd.DataFrame({"UT_temp_mean": [10, 20, 30]})
-        >>> stats = WeatherStats(WeatherDataset(df))
-        >>> summary = dict(stats.temperature_summary("UT"))
-        >>> summary["Mean"]
-        20.0
-        >>> summary["Range"]
-        20
+            >>> df = spark.createDataFrame([
+            ...     {"DATE": "20200101", "UT_temp_mean": 30},
+            ...     {"DATE": "20200102", "UT_temp_mean": 40},
+            ...     {"DATE": "20200103", "UT_temp_mean": 50},
+            ... ])
+            >>> stats = WeatherStats(WeatherDataset(df))
+            >>> summary = dict(stats.temperature_summary("UT"))
+            >>> summary["Mean"]
+            40.0
+            >>> summary["Range"]
+            20
         """
         base = f"{city}_temp_mean"
 

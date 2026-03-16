@@ -4,20 +4,18 @@
 
 An iteratively-written weather app project as part of CS3270's curriculum. The finished project will fetch, process, analyze, and visualize weather data from various sources.
 
-
-
 ---
 
 ## Purpose
-Provide utilities to safely read weather datasets into `pandas`, wrap the data in a purpose-built dataset class, and compute common summary statistics. The code is organized for clarity, testability, and reuse.
+Provide utilities to safely read weather data from a csv, wrap the data in a purpose-built dataset class, and compute common summary statistics. The code is organized for clarity, testability, and reuse.
 
 ---
 
 ## Design & OOP Principles
-The package weather_stats is organized by single-responsibility 
-classes: WeatherDataLoader handles CSV I/O, WeatherDataset wraps 
+The package `weather_stats` is organized by single-responsibility 
+classes: `WeatherDataLoader` handles CSV I/O, `WeatherDataset` wraps 
 a `pandas` DataFrame (stored in a private _data attribute) and offers 
-dataset helpers, and WeatherStats composes a WeatherDataset to compute 
+dataset helpers, and `WeatherStats` composes a `WeatherDataset` to compute 
 statistics. Constructors inject dependencies, instance methods 
 operate on self, and input checks raise explicit exceptions 
 for predictable failures. Type hints plus docstrings are used to make 
@@ -25,6 +23,16 @@ the API clear and easy to test.</city>
 
 ---
 ## Recent Changes
+### Phase 8
+- Migrated data structure framework from `pandas` to `pyspark`, utilizing a virtual cluster for improved scalability and performance on larger datasets.
+- Refactored all dataset processing and statistical computation logic from `pandas` DataFrames to `Spark` DataFrames.
+- Updated all unit tests to accommodate the new data structure and ensure continued correctness of functionality.
+- `WeatherStats` now uses Spark aggregate functions (mean, median, min, max, stddev, mode).
+- Added additional error handling for Spark-specific exceptions and edge cases.
+
+### Phase 7
+- TBA -- will cover multithreading.
+
 ### Phase 6
 - Added various filtering capabilities to WeatherDataset, allowing users to create subsets of data by specific time periods.
   - `filter_by_month` - filters dataset to include only rows from a specified month (across all years).
@@ -58,6 +66,11 @@ Automated test suite located in `tests/` exercises dataset loading, dataset help
   - `test_get_cities` - validates extraction of city identifiers from column names.
   - `test_has_city` - checks `has_city()` for present and missing city identifiers.
   - `test_special_case_de_bilt` - ensures `DE` is normalized to `DE_BILT` per special-case logic.
+  - `test_filter_by_month` - verifies `filter_by_month(month)` returns only rows for the specified month (uses DATE in YYYYMMDD form).
+  - `test_filter_by_year` - verifies `filter_by_year(year)` returns rows for the specified year.
+  - `test_filter_by_month_and_year` - verifies `filter_by_month_and_year(month, year)` filters to that exact month/year.
+  - `test_filter_by_date_range` - verifies `filter_by_date_range(start, end)` returns rows between the given ISO dates (inclusive).
+  - `test_filter_by_season` - verifies `filter_by_season(season)` returns rows for the specified season (e.g., summer yields June/July/August rows).
 
 - `tests/test_loader.py`
   - `test_load_success` - creates a temporary CSV and asserts `WeatherDataLoader.load()` returns a `WeatherDataset`.
@@ -93,11 +106,12 @@ Automated test suite located in `tests/` exercises dataset loading, dataset help
 - `README.md` – Project documentation
 - `WeatherPredictionData/weather_prediction_dataset.csv` – Input data file
 - `Module1.html` – Auto-generated documentation created with `pydoc`
+- `requirements.txt` – Project dependency manifest
 
 ---
 
 ## Requirements
 - Python 3.x
-- pandas
-- pytest
-- matplotlib
+- `pyspark` - Note: requires a Java runtime (JRE/JDK). Ensure a compatible Java version is installed on host machine.
+- `pytest`
+- `matplotlib`

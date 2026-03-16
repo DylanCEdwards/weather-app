@@ -1,10 +1,12 @@
 import builtins
-import pandas as pd
 import pytest
 from weather_stats.ws_helper import ask_until_valid, run_cli
 from weather_stats.dataset import WeatherDataset
 from weather_stats.stats import WeatherStats
 from matplotlib import pyplot as plt
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.master("local[1]").appName("test_ws_helper").getOrCreate()
 
 
 def test_ask_until_valid_success(monkeypatch):
@@ -23,11 +25,12 @@ def test_ask_until_valid_retries(monkeypatch, capsys):
 
 
 def make_dataset():
-    df = pd.DataFrame({
-        "DATE": ["20200101", "20200201", "20200601"],
-        "UT_temp_mean": [10.0, 20.0, 15.0]
-    })
-    return WeatherDataset(df)
+    rows = [
+        {"DATE": "20200101", "UT_temp_mean": 10.0},
+        {"DATE": "20200201", "UT_temp_mean": 20.0},
+        {"DATE": "20200601", "UT_temp_mean": 15.0},
+    ]
+    return WeatherDataset(spark.createDataFrame(rows))
 
 
 def stub_plot(monkeypatch):

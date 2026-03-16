@@ -1,47 +1,51 @@
-import pandas as pd
 import logging
-
 logger = logging.getLogger(__name__)
+
+from pyspark.sql.functions import to_date, col, year, month, lit
+from pyspark.sql import SparkSession, DataFrame
+spark = SparkSession.builder.getOrCreate()
 
 class WeatherDataset:
     """
-    Wrapper around a pandas DataFrame that represents weather data.
+    Wrapper around a Spark DataFrame that represents weather data.
 
     Attributes:
-        _data: The underlying pandas DataFrame containing weather data.
+        _data: The underlying DataFrame containing weather data.
 
     Example:
-        >>> import pandas as pd
-        >>> df = pd.DataFrame({"UT_temp_mean": [30, 40]})
+        >>> df = spark.createDataFrame([
+        ...     {"DATE": "20200101", "UT_temp_mean": 30},
+        ...     {"DATE": "20200102", "UT_temp_mean": 40},
+        ... ])
         >>> dataset = WeatherDataset(df)
         >>> dataset.get_column_names()
-        ['UT_temp_mean']
+        ['DATE', 'UT_temp_mean']
         >>> dataset.has_city("UT")
         True
     """
 
-    def __init__(self, data: pd.DataFrame):
+    def __init__(self, data: DataFrame):
         """
         Initialize a WeatherDataset.
 
         Args:
-            data: A pandas DataFrame containing weather measurements.
+            data: A DataFrame containing weather measurements.
         """
         self._data = data
-        self._data['DATE'] = pd.to_datetime(data['DATE'], format='%Y%m%d')
-        self._data = self._data.set_index('DATE')
+        self._data = self._data.withColumn("DATE", to_date(col("DATE"), "yyyyMMdd"))
         self._cities = self.get_cities()
+        logger.info("Detected cities: %s", self.get_cities())
 
     def __iter__(self):
         for city in self._cities:
             yield city
 
-    def get_data(self) -> pd.DataFrame:
+    def get_data(self) -> DataFrame:
         """
-        Return the underlying pandas DataFrame.
+        Return the underlying DataFrame.
 
         Returns:
-            The stored pandas DataFrame.
+            The stored DataFrame.
         """
         return self._data
 
@@ -65,13 +69,12 @@ class WeatherDataset:
             True if the column exists, False otherwise.
 
         Example:
-        >>> import pandas as pd
-        >>> df = pd.DataFrame({"UT_temp_mean": [30]})
-        >>> dataset = WeatherDataset(df)
-        >>> dataset.has_column("UT_temp_mean")
-        True
-        >>> dataset.has_column("CA_temp_mean")
-        False
+            >>> df = spark.createDataFrame([{"DATE": "20200101", "UT_temp_mean": 30}])
+            >>> dataset = WeatherDataset(df)
+            >>> dataset.has_column("UT_temp_mean")
+            True
+            >>> dataset.has_column("CA_temp_mean")
+            False
         """
         return column in self._data.columns
 
@@ -88,23 +91,20 @@ class WeatherDataset:
             A list of unique city identifiers (strings).
 
         Example:
-        >>> import pandas as pd
-        >>> df = pd.DataFrame({
-        ...     "UT_temp_mean": [30],
-        ...     "CA_temp_mean": [60]
-        ... })
-        >>> dataset = WeatherDataset(df)
-        >>> sorted(dataset.get_cities())
-        ['CA', 'UT']
+            >>> df = spark.createDataFrame([
+            ...     {"DATE": "20200101", "UT_temp_mean": 30, "CA_temp_mean": 60}
+            ... ])
+            >>> dataset = WeatherDataset(df)
+            >>> sorted(dataset.get_cities())
+            ['CA', 'UT']
         """
-        cities = self._data.columns[self._data.columns.str.contains("_")].str.split("_").str[0].unique().tolist()
-        for i in range(len(cities)):
+        cols = [c for c in self._data.columns if "_" in c]
+        cities = list(dict.fromkeys([c.split("_", 1)[0] for c in cols]))
+        for i, name in enumerate(cities):
             # Special case since this is the only city name with two words.
             # Prevents second half from being cut off.
-            if cities[i] == "DE":
+            if name == "DE":
                 cities[i] = "DE_BILT"
-
-        logger.info("Detected cities: %s", cities)
         return cities
 
     def has_city(self, city_name) -> bool:
@@ -118,53 +118,54 @@ class WeatherDataset:
             True if the city is present in the dataset's detected cities, False otherwise.
 
         Example:
-        >>> import pandas as pd
-        >>> df = pd.DataFrame({"UT_temp_mean": [30], "DE_temp_mean": [40]})
-        >>> dataset = WeatherDataset(df)
-        >>> dataset.has_city("UT")
-        True
-        >>> dataset.has_city("NO_SUCH_CITY")
-        False
+            >>> df = spark.createDataFrame([
+            ...     {"DATE": "20200101", "UT_temp_mean": 30, "DE_temp_mean": 40}
+            ... ])
+            >>> dataset = WeatherDataset(df)
+            >>> dataset.has_city("UT")
+            True
+            >>> dataset.has_city("NO_SUCH_CITY")
+            False
         """
         return city_name in self._cities
 
-    def filter_by_month(self, month: int) -> pd.DataFrame:
+    def filter_by_month(self, month_num: int) -> DataFrame:
         """
         Filter the dataset to include only rows from a specific month across all years.
 
         Args:
-            month: The month to filter by (1-12).
+            month_num: The month to filter by (1-12).
 
         Returns:
             A new DataFrame containing only rows from the specified month.
         """
-        return self._data[self._data.index.month == month]
+        return self._data.filter(month(col("DATE")) == month_num)
 
-    def filter_by_year(self, year: int) -> pd.DataFrame:
+    def filter_by_year(self, year_num: int) -> DataFrame:
         """
         Filter the dataset to include only rows from a specific year.
 
         Args:
-            year: The year to filter by (e.g., 2020).
+            year_num: The year to filter by: 2000-2010 (exclusive).
         Returns:
             A new DataFrame containing only rows from the specified year.
         """
-        return self._data[self._data.index.year == year]
+        return self._data.filter(year(col("DATE")) ==year_num)
 
-    def filter_by_month_and_year(self, month: int, year: int) -> pd.DataFrame:
+    def filter_by_month_and_year(self, month_num: int, year_num: int) -> DataFrame:
         """
         Filter the dataset to include only rows from a specific month and year.
 
         Args:
-            month: The month to filter by (1-12).
-            year: The year to filter by (e.g., 2020).
+            month_num: The month to filter by (1-12).
+            year_num: The year to filter by: 2000-2010 (exclusive).
 
         Returns:
             A new DataFrame containing only rows from the specified month and year.
         """
-        return self._data[(self._data.index.month == month) & (self._data.index.year == year)]
+        return self._data.filter((month(col("DATE")) == month_num) & (year(col("DATE")) == year_num))
 
-    def filter_by_date_range(self, start_date: str, end_date: str) -> pd.DataFrame:
+    def filter_by_date_range(self, start_date: str, end_date: str) -> DataFrame:
         """
         Filter the dataset to include only rows within a specific date range.
 
@@ -175,12 +176,9 @@ class WeatherDataset:
         Returns:
             A new DataFrame containing only rows within the specified date range.
         """
+        return self._data.filter(col("DATE").between(lit(start_date), lit(end_date)))
 
-        start = pd.to_datetime(start_date)
-        end = pd.to_datetime(end_date)
-        return self._data.loc[start:end]
-
-    def filter_by_season(self, season: str) -> pd.DataFrame:
+    def filter_by_season(self, season: str) -> DataFrame:
         """
         Filter the dataset to include only rows from a specific season.
 
@@ -197,18 +195,15 @@ class WeatherDataset:
             A new DataFrame containing only rows from the specified season.
         """
         season = season.lower()
+        m = month(col("DATE"))
         if season == 'spring':
-            return self._data[(self._data.index.month >= 3) & (self._data.index.month <= 5)]
+            return self._data.filter(filter(m >= 3), filter(m >= 5))
         elif season == 'summer':
-            return self._data[(self._data.index.month >= 6) & (self._data.index.month <= 8)]
+            return self._data.filter(filter(m >= 6), filter(m >= 8))
         elif season == 'fall':
-            return self._data[(self._data.index.month >= 9) & (self._data.index.month <= 11)]
+            return self._data.filter(filter(m >= 9), filter(m >= 11))
         elif season == 'winter':
-            return self._data[(self._data.index.month == 12) | (self._data.index.month <= 2)]
+            return self._data.filter(filter(m >= 12), filter(m >= 2))
         else:
             raise ValueError("Invalid season. Must be one of: 'spring', 'summer', 'fall', 'winter'.")
-
-
-
-
 

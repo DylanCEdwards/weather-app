@@ -2,13 +2,15 @@
 Functions and classes to load weather data from CSV files.
 
 Provides a simple `WeatherDataLoader` class that reads a CSV file with
-pandas and wraps the result in a `WeatherDataset`.
+Spark and wraps the result in a `WeatherDataset`.
 """
-import pandas as pd
 from weather_stats.dataset import WeatherDataset
-import logging
 
+import logging
 logger = logging.getLogger(__name__)
+
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.getOrCreate()
 
 class WeatherDataLoader:
     """
@@ -16,8 +18,8 @@ class WeatherDataLoader:
     a `WeatherDataset`.
 
     Example:
-        >>> loader = WeatherDataLoader("weather.csv")
-        >>> dataset = loader.load()  # doctest: +SKIP
+        >>> loader = WeatherDataLoader("WeatherPredictionData/weather_prediction_dataset.csv")
+        >>> dataset = loader.load()
         >>> isinstance(dataset, WeatherDataset)
         True
     """
@@ -40,18 +42,26 @@ class WeatherDataLoader:
 
         Raises:
             FileNotFoundError: If the file does not exist.
-            pandas.errors.ParserError: If the file cannot be parsed.
 
         Example:
-            >>> loader = WeatherDataLoader("weather.csv")
-            >>> data = loader.load()  # doctest: +SKIP
-            >>> isinstance(data, WeatherDataset)
+            >>> from pathlib import Path
+            >>> csv = Path("test_weather.csv")
+            >>> _ = csv.write_text("DATE,UT_temp_mean\\n20200101,30\\n20200102,40\\n")
+            >>> loader = WeatherDataLoader(str(csv))
+            >>> dataset = loader.load()
+            >>> isinstance(dataset, WeatherDataset)
             True
+            >>> csv.unlink()
         """
         logger.debug("Reading CSV %s", self.file_path)
         try:
-            data = pd.read_csv(self.file_path)
-            logger.info("Loaded CSV %s (rows=%d, cols=%d)", self.file_path, data.shape[0], data.shape[1])
+            data = spark.read.csv(self.file_path, header=True, inferSchema=True)
+            try:
+                rows = data.count()
+                cols = len(data.columns)
+                logger.info("Loaded CSV %s (rows=%d, cols=%d)", self.file_path, rows, cols)
+            except Exception:
+                logger.info("Loaded CSV %s (could not determine row/col counts)", self.file_path)
             return WeatherDataset(data)
         except Exception:
             logger.error("Failed to load CSV %s", self.file_path)

@@ -7,8 +7,9 @@ Provides:
 """
 import logging
 from typing import Callable, Optional, Any
-import pandas as pd
+import datetime
 from matplotlib import pyplot as plt
+from pyspark.sql.functions import to_date, min as spark_min, col, coalesce
 
 logger = logging.getLogger(__name__)
 
@@ -104,28 +105,29 @@ def run_cli(dataset, stats):
                     graph_title = f"{month} (all years)"
                 # Filtering by year (all months)
                 elif filter_choice == 3:
-                    year = ask_until_valid("Enter year (2000 - 2010): ", int, lambda y: 2000 <= y <= 2010,
-                                           "Year must be between 2000 and 2010")
+                    year = ask_until_valid("Enter year (2000 - 2009): ", int, lambda y: 2000 <= y < 2010,
+                                           "Year must be between 2000 and 2009")
                     filtered_dataframe = dataset.filter_by_year(year)
                     graph_title = f"{year}"
                 # Filtering by month and year
                 elif filter_choice == 4:
                     month = ask_until_valid("Enter month (1-12): ", int, lambda m: 1 <= m <= 12, "Month must be 1-12")
-                    year = ask_until_valid("Enter year (2000 - 2010): ", int, lambda y: 2000 <= y <= 2010,
-                                           "Year must be between 2000 and 2010")
+                    year = ask_until_valid("Enter year (2000 - 2009): ", int, lambda y: 2000 <= y < 2010,
+                                           "Year must be between 2000 and 2009")
                     filtered_dataframe = dataset.filter_by_month_and_year(month, year)
                     graph_title = f"{month}/{year}"
                 # Filtering by date range
                 elif filter_choice == 5:
-                    start_date = ask_until_valid("Enter start date (YYYY-MM-DD): ",
-                                                 lambda s: pd.to_datetime(s, format="%Y-%m-%d", errors="raise"),
-                                                 None,
-                                                 "Invalid date format")
-                    end_date = ask_until_valid("Enter end date (YYYY-MM-DD): ",
-                                               lambda s: pd.to_datetime(s, format="%Y-%m-%d", errors="raise"),
-                                               None,
-                                               "Invalid date format")
-                    filtered_dataframe = dataset.filter_by_date_range(start_date, end_date)
+                    earliest_date = dataset.get_data().select(spark_min(coalesce(to_date(col("DATE"), "yyyyMMdd"))).alias("first")).collect()[0][0]
+                    start_date = ask_until_valid(f"Enter start date (YYYY-MM-DD) on/after {earliest_date}: ",
+                                                 lambda s: datetime.datetime.strptime(s, "%Y-%m-%d"),
+                                                 lambda s: s <= datetime.datetime.strptime("2009-12-31", "%Y-%m-%d"),
+                                                 "Invalid date")
+                    end_date = ask_until_valid(f"Enter end date (YYYY-MM-DD) on/after {start_date.date()}: ",
+                                               lambda s: datetime.datetime.strptime(s, "%Y-%m-%d"),
+                                               lambda s: s <= datetime.datetime.strptime("2009-12-31", "%Y-%m-%d") and (s >= start_date),
+                                               "Invalid date")
+                    filtered_dataframe = dataset.filter_by_date_range(start_date.strftime("%Y-%m-%d"), end_date.strftime("%Y-%m-%d"))
                     graph_title = f"{start_date.date()} to {end_date.date()}"
                 # Filtering by season (all years)
                 elif filter_choice == 6:
@@ -140,12 +142,15 @@ def run_cli(dataset, stats):
                     break
 
             except ValueError as e:
-                # dataset methods can raise on invalid ranges; handle centrally
                 print(f"Filter error: {e}")
                 logger.error("Filter error: %s", e)
                 continue
 
-            filtered_weather_data = stats.temperature_summary(user_choice, filtered_dataframe)
+            filtered_weather_data = list(stats.temperature_summary(user_choice, filtered_dataframe))
+
+            summary_str = " | ".join(f"{stat}: {value}" for stat, value in filtered_weather_data)
+            logger.info("Temperature statistics for %s: %s", user_choice, summary_str)
+
             print(f"Temperature statistics for {user_choice}:")
             for stat, value in filtered_weather_data:
                 print(f"{stat}: {value}")
