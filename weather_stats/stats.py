@@ -216,10 +216,10 @@ class WeatherStats:
         """
         base = f"{city}_temp_mean"
 
-        yield "Mean", self.mean(base, data)
-        yield "Median", self.median(base, data)
-        yield "Min", self.min(base, data)
-        yield "Max", self.max(base, data)
-        yield "Standard deviation", self.std_dev(base, data)
-        yield "Range", self.range(base, data)
-        yield "Mode", self.mode(base, data)
+        yield "Mean", round(self.mean(base, data), 2)
+        yield "Median", round(self.median(base, data), 2)
+        yield "Min", round(self.min(base, data), 2)
+        yield "Max", round(self.max(base, data), 2)
+        yield "Standard deviation", round(self.std_dev(base, data), 2)
+        yield "Range", round(self.range(base, data), 2)
+        yield "Mode", round(self.mode(base, data), 2)

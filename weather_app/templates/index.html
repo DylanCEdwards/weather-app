@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+    <h1>Dylan's Weather App</h1>
+
+    <h2>Start by selecting a city below</h2>
+
+    <ul>
+        {% for city in cities %}
+            <li><a href="/summary/{{ city }}">{{ city }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

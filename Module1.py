@@ -11,7 +11,6 @@ handling, testing, logging, threading, data visualization, and cluster paralleli
 
 from weather_stats.loader import WeatherDataLoader
 from weather_stats.stats import WeatherStats
-from weather_stats.ws_helper import run_cli
 
 import logging
 logging.basicConfig(filename='logs/weather.log', level=logging.DEBUG,
@@ -27,6 +26,11 @@ logging.getLogger("py4j.clientserver").propagate = False
 from pyspark.sql import SparkSession
 spark = SparkSession.builder.appName("WeatherApp").master("local[*]").getOrCreate()
 
+wd_file_name = "WeatherPredictionData/weather_prediction_dataset.csv"
+loader = WeatherDataLoader(wd_file_name)
+dataset = loader.load()
+stats = WeatherStats(dataset)
+
 def main():
     """
     Main entry point for the script.
@@ -35,16 +39,9 @@ def main():
     user to request a temperature summary until they quit.
     """
     logging.debug("Program started")
-    wd_file_name = "WeatherPredictionData/weather_prediction_dataset.csv"
-    loader = WeatherDataLoader(wd_file_name)
-    dataset = loader.load()
-    stats = WeatherStats(dataset)
 
-    try:
-        run_cli(dataset, stats)
-    except KeyboardInterrupt:
-        logging.info("Program interrupted by user")
-        print("\nExiting...")
+    from weather_app.app import app
+    app.run(debug=True)
 
     spark.stop()
 

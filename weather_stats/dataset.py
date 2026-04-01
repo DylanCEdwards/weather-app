@@ -197,13 +197,13 @@ class WeatherDataset:
         season = season.lower()
         m = month(col("DATE"))
         if season == 'spring':
-            return self._data.filter(filter(m >= 3), filter(m >= 5))
+            return self._data.filter((m >= 3) & (m >= 5))
         elif season == 'summer':
-            return self._data.filter(filter(m >= 6), filter(m >= 8))
+            return self._data.filter((m >= 6) & (m >= 8))
         elif season == 'fall':
-            return self._data.filter(filter(m >= 9), filter(m >= 11))
+            return self._data.filter((m >= 9) & (m >= 11))
         elif season == 'winter':
-            return self._data.filter(filter(m >= 12), filter(m >= 2))
+            return self._data.filter((m >= 12) & (m >= 2))
         else:
             raise ValueError("Invalid season. Must be one of: 'spring', 'summer', 'fall', 'winter'.")
 

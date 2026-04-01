@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Search History{% endblock %}
+
+{% block body %}
+<h1>Search History</h1>
+
+{% if search_history|length < 1 %}
+<h2>No searches have been made yet</h2>
+{% else %}
+<table>
+    <tr>
+        <th>City</th>
+        <th>Filter Type</th>
+        <th>Filter Parameter(s)</th>
+        <th>Timestamp</th>
+    </tr>
+    {% for search in search_history %}
+    <tr>
+        <td>{{ search.city }}</td>
+        <td>{{ search.filter }}</td>
+        <td>{{ search.filter_parameters }}</td>
+        <td>{{ search.timestamp }}</td>
+        <td>
+            <a href="{{ url_for('summary', city=search.city) }}{% if search.filter_parameters %}?{{ search.filter_parameters }}{% endif %}">
+                Click to view</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

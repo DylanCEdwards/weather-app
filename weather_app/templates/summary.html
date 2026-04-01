@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ city_map.city }} Summary{% endblock %}
+
+{% block body %}
+    <h1>Temperature Statistics: {{ city_map.city }}</h1>
+    <h2>Please select a filter</h2>
+    <form action="{{ url_for('summary', city=city_map.city) }}" method="get">
+        <fieldset>
+            <legend>Filters</legend>
+            <label><input type="radio" name="filter" value="all-time">All-time summary</label>
+            <label><input type="radio" name="filter" value="month">Filter by month</label>
+            <label><input type="radio" name="filter" value="year">Filter by year</label>
+            <label><input type="radio" name="filter" value="month-year">Filter by month & year</label>
+            <label><input type="radio" name="filter" value="date-range">Filter by date range</label>
+            <label><input type="radio" name="filter" value="season">Filter by season</label>
+        </fieldset>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if city_map.filter != None %} <h2>Filtering by {{ city_map.filter }}...</h2> {% endif %}
+    {% if city_map.filter != "all-time" and city_map.filter != None %}
+        <form action="{{ url_for('summary', city=city_map.city) }}" method="get">
+            <input type="hidden" name="filter" value="{{ city_map.filter }}">
+
+            {% if city_map.filter == "month" or city_map.filter == "month-year" %}
+                <input type="text" name="month" value="{{ city_map.month or '' }}" placeholder="Enter month (1-12)">
+            {% endif %}
+
+            {% if city_map.filter == "year" or city_map.filter == "month-year" %}
+                <input type="text" name="year" value="{{ city_map.year or '' }}" placeholder="Enter year (2000-2009)">
+            {% endif %}
+
+            {% if city_map.filter == "date-range" %}
+                <input type="text" name="starting-date" value="{{ city_map.starting_date or '' }}" placeholder="Enter starting date (YYYY-MM-DD)">
+                <input type="text" name="ending-date" value="{{ city_map.ending_date or '' }}" placeholder="Enter ending date (YYYY-MM-DD)">
+            {% endif %}
+
+            {% if city_map.filter == "season" %}
+                <input type="text" name="season" value="{{ city_map.season or '' }}" placeholder="Enter season (spring, summer, fall, winter)">
+            {% endif %}
+
+            <button type="submit">Submit</button>
+
+            {% if city_map.error %}
+                <p style="color: red;">{{ city_map.error }}</p>
+            {% endif %}
+        </form>
+    {% endif %}
+    {% if city_map.summary %}
+        <h3>Temperature summary for {{ city_map.city }}:</h3>
+        <ul>
+            {% for key, value in city_map.summary %}
+                <li>{{ key }}: {{ value }} °C</li>
+            {% endfor %}
+        </ul>
+        <img src="data:image/png;base64,{{ city_map.graph }}" alt="Weather Graph Plot">
+    {% endif %}
+{% endblock %}
