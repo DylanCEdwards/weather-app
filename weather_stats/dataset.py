@@ -150,7 +150,7 @@ class WeatherDataset:
         Returns:
             A new DataFrame containing only rows from the specified year.
         """
-        return self._data.filter(year(col("DATE")) ==year_num)
+        return self._data.filter(year(col("DATE")) == year_num)
 
     def filter_by_month_and_year(self, month_num: int, year_num: int) -> DataFrame:
         """

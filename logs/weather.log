@@ -278,3 +278,131 @@ Name: OSLO_temp_mean, dtype: float64
 2026-03-15 20:55:50,869 - weather_stats.ws_helper - INFO - Temperature statistics for SONNBLICK: Mean: -4.304644808743172 | Median: -3.7 | Min: -21.2 | Max: 10.1 | Standard deviation: 7.114434892955051 | Range: 31.299999999999997 | Mode: -1.2
 2026-03-15 20:55:50,936 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
 2026-03-15 20:56:33,994 - root - INFO - Program interrupted by user
+2026-04-15 21:09:00,856 - root - DEBUG - Program started
+2026-04-15 21:09:00,857 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-15 21:09:02,655 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-15 21:09:02,679 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-15 21:09:11,039 - weather_stats.stats - DEBUG - TOURS_temp_mean: 12.205801860974256
+2026-04-15 21:09:11,596 - weather_stats.ws_helper - INFO - Temperature statistics for TOURS: Mean: 12.205801860974256 | Median: 12.3 | Min: -6.2 | Max: 31.2 | Standard deviation: 6.467155050180365 | Range: 37.4 | Mode: 15.2
+2026-04-15 21:09:11,751 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-15 21:09:31,888 - weather_stats.ws_helper - WARNING - City not found. Please try again.
+2026-04-15 21:09:43,813 - weather_stats.stats - DEBUG - BASEL_temp_mean: 11.170958904109584
+2026-04-15 21:09:44,365 - weather_stats.ws_helper - INFO - Temperature statistics for BASEL: Mean: 11.170958904109584 | Median: 12.0 | Min: -9.3 | Max: 26.6 | Standard deviation: 7.774446053617849 | Range: 35.900000000000006 | Mode: 14.0
+2026-04-15 21:09:56,775 - root - INFO - Program interrupted by user
+2026-04-16 16:42:03,481 - root - DEBUG - Program started
+2026-04-16 16:42:03,482 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-16 16:42:05,372 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-16 16:42:05,398 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-16 16:42:12,007 - weather_stats.stats - DEBUG - TOURS_temp_mean: 12.205801860974256
+2026-04-16 16:42:12,863 - weather_stats.ws_helper - INFO - Temperature statistics for TOURS: Mean: 12.205801860974256 | Median: 12.3 | Min: -6.2 | Max: 31.2 | Standard deviation: 6.467155050180365 | Range: 37.4 | Mode: 15.2
+2026-04-16 16:42:12,963 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-16 16:42:26,075 - weather_stats.ws_helper - WARNING - Enter a number between 0 and 6.
+2026-04-16 16:42:32,413 - root - INFO - Program interrupted by user
+2026-04-16 16:42:59,734 - root - DEBUG - Program started
+2026-04-16 16:42:59,735 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-16 16:43:01,433 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-16 16:43:01,459 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-16 16:43:32,604 - weather_stats.stats - DEBUG - ROMA_temp_mean: 16.05957854406127
+2026-04-16 16:43:33,275 - weather_stats.ws_helper - INFO - Temperature statistics for ROMA: Mean: 16.05957854406127 | Median: 15.9 | Min: -0.7 | Max: 31.5 | Standard deviation: 6.941017385927944 | Range: 32.2 | Mode: 20.0
+2026-04-16 16:43:33,297 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-16 16:43:42,010 - weather_stats.ws_helper - ERROR - Enter a number between 0 and 7.
+2026-04-16 16:43:52,227 - weather_stats.stats - DEBUG - ROMA_temp_mean: 15.195068493150693
+2026-04-16 16:43:52,824 - weather_stats.ws_helper - INFO - Temperature statistics for ROMA: Mean: 15.195068493150693 | Median: 15.7 | Min: 2.2 | Max: 30.4 | Standard deviation: 7.344253027810559 | Range: 28.2 | Mode: 24.1
+2026-04-16 16:46:25,079 - root - DEBUG - Program started
+2026-04-16 16:46:25,080 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-16 16:46:26,807 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-16 16:46:26,832 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-16 16:57:20,038 - root - DEBUG - Program started
+2026-04-16 16:57:20,038 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-16 16:57:21,850 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-16 16:57:21,876 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:33:31,089 - root - DEBUG - Program started
+2026-04-17 11:33:31,089 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 11:33:32,924 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 11:33:32,950 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:35:48,108 - root - DEBUG - Program started
+2026-04-17 11:35:48,109 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 11:35:49,771 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 11:35:49,795 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:35:58,338 - weather_stats.ws_helper - ERROR - Filter error: continuous is not supported
+2026-04-17 11:38:02,150 - root - INFO - Program interrupted by user
+2026-04-17 11:38:12,246 - root - DEBUG - Program started
+2026-04-17 11:38:12,246 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 11:38:14,089 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 11:38:14,115 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:38:25,897 - weather_stats.ws_helper - ERROR - Invalid date
+2026-04-17 11:38:29,915 - weather_stats.ws_helper - ERROR - Filter error: continuous is not supported
+2026-04-17 11:39:06,275 - root - INFO - Program interrupted by user
+2026-04-17 11:46:58,421 - root - DEBUG - Program started
+2026-04-17 11:46:58,421 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 11:47:00,531 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 11:47:00,569 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:47:08,089 - weather_stats.ws_helper - ERROR - Invalid date
+2026-04-17 11:47:13,096 - weather_stats.ws_helper - ERROR - Filter error: continuous is not supported
+2026-04-17 11:50:42,093 - root - INFO - Program interrupted by user
+2026-04-17 11:50:51,039 - root - DEBUG - Program started
+2026-04-17 11:50:51,040 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 11:50:52,768 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 11:50:52,796 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:51:02,346 - weather_stats.stats - DEBUG - TOURS_temp_mean: 12.205801860974256
+2026-04-17 11:51:02,917 - weather_stats.ws_helper - INFO - Temperature statistics for TOURS: Mean: 12.205801860974256 | Median: 12.3 | Min: -6.2 | Max: 31.2 | Standard deviation: 6.467155050180365 | Range: 37.4 | Mode: 15.2
+2026-04-17 11:51:02,957 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-17 11:53:05,521 - root - INFO - Program interrupted by user
+2026-04-17 11:53:16,937 - root - DEBUG - Program started
+2026-04-17 11:53:16,937 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 11:53:18,650 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 11:53:18,675 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:53:27,261 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-17 11:53:27,872 - weather_stats.stats - DEBUG - TOURS_temp_mean: 12.205801860974256
+2026-04-17 11:53:28,439 - weather_stats.ws_helper - INFO - Temperature statistics for TOURS: Mean: 12.205801860974256 | Median: 12.3 | Min: -6.2 | Max: 31.2 | Standard deviation: 6.467155050180365 | Range: 37.4 | Mode: 15.2
+2026-04-17 11:53:48,135 - root - INFO - Program interrupted by user
+2026-04-17 11:58:26,264 - root - DEBUG - Program started
+2026-04-17 11:58:26,264 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 11:58:29,946 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 11:58:29,973 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 11:59:09,333 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-17 11:59:09,907 - weather_stats.stats - DEBUG - TOURS_temp_mean: 12.205801860974256
+2026-04-17 11:59:10,511 - weather_stats.ws_helper - INFO - Temperature statistics for TOURS: Mean: 12.205801860974256 | Median: 12.3 | Min: -6.2 | Max: 31.2 | Standard deviation: 6.467155050180365 | Range: 37.4 | Mode: 15.2
+2026-04-17 12:02:56,028 - root - INFO - Program interrupted by user
+2026-04-17 12:03:05,529 - root - DEBUG - Program started
+2026-04-17 12:03:05,529 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 12:03:07,873 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 12:03:07,902 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 12:06:26,126 - root - INFO - Program interrupted by user
+2026-04-17 12:06:33,030 - root - DEBUG - Program started
+2026-04-17 12:06:33,031 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 12:06:34,847 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 12:06:34,872 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 12:10:47,207 - root - INFO - Program interrupted by user
+2026-04-17 12:10:55,568 - root - DEBUG - Program started
+2026-04-17 12:10:55,568 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 12:10:57,323 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 12:10:57,353 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 12:11:46,857 - weather_stats.stats - DEBUG - PERPIGNAN_temp_mean: 16.035467980295547
+2026-04-17 12:11:47,574 - weather_stats.ws_helper - INFO - Temperature statistics for PERPIGNAN: Mean: 16.035467980295547 | Median: 15.8 | Min: -0.6 | Max: 31.8 | Standard deviation: 6.476892814325813 | Range: 32.4 | Mode: 16.2
+2026-04-17 12:11:47,713 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-17 12:13:28,685 - root - INFO - Program interrupted by user
+2026-04-17 12:13:38,891 - root - DEBUG - Program started
+2026-04-17 12:13:38,892 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 12:13:40,733 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 12:13:40,761 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 12:13:48,457 - weather_stats.stats - DEBUG - MUENCHEN_temp_mean: 10.051587301587311
+2026-04-17 12:13:49,239 - weather_stats.ws_helper - INFO - Temperature statistics for MUENCHEN: Mean: 10.05 | Median: 10.4 | Min: -12.9 | Max: 29.2 | Standard deviation: 7.9 | Range: 42.1 | Mode: 15.7
+2026-04-17 12:13:49,296 - matplotlib.pyplot - DEBUG - Loaded backend macosx version unknown.
+2026-04-17 12:15:01,692 - root - INFO - Program interrupted by user
+2026-04-17 12:15:10,191 - root - DEBUG - Program started
+2026-04-17 12:15:10,191 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 12:15:11,957 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 12:15:11,984 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 12:15:23,251 - weather_stats.ws_helper - WARNING - City not found. Please try again.
+2026-04-17 12:20:25,164 - root - INFO - Program interrupted by user
+2026-04-17 12:28:54,807 - root - DEBUG - Program started
+2026-04-17 12:28:54,807 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 12:28:56,581 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 12:28:56,611 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 12:32:42,934 - root - INFO - Program interrupted by user
+2026-04-17 12:32:52,693 - root - DEBUG - Program started
+2026-04-17 12:32:52,694 - weather_stats.loader - DEBUG - Reading CSV WeatherPredictionData/weather_prediction_dataset.csv
+2026-04-17 12:32:54,867 - weather_stats.loader - INFO - Loaded CSV WeatherPredictionData/weather_prediction_dataset.csv (rows=3654, cols=165)
+2026-04-17 12:32:54,898 - weather_stats.dataset - INFO - Detected cities: ['BASEL', 'BUDAPEST', 'DE_BILT', 'DRESDEN', 'DUSSELDORF', 'HEATHROW', 'KASSEL', 'LJUBLJANA', 'MAASTRICHT', 'MALMO', 'MONTELIMAR', 'MUENCHEN', 'OSLO', 'PERPIGNAN', 'ROMA', 'SONNBLICK', 'STOCKHOLM', 'TOURS']
+2026-04-17 12:33:37,685 - root - INFO - Program interrupted by user

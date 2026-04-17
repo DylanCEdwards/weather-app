@@ -89,10 +89,11 @@ def run_cli(dataset, stats):
                   "     4. Filter by month and year\n"
                   "     5. Filter by date range\n"
                   "     6. Filter by season\n"
+                  "     7. Weather Prediction (beta)\n"
                   "     0. Return to city selection\n")
 
-            filter_choice = ask_until_valid("Choose a filter option (0-6): ", int, lambda v: 0 <= v <= 6,
-                                            "Enter a number between 0 and 6.")
+            filter_choice = ask_until_valid("Choose a filter option (0-7): ", int, lambda v: 0 <= v <= 7,
+                                            "Enter a number between 0 and 7.")
 
             filtered_dataframe = None
             graph_title = "All-time"
@@ -137,6 +138,17 @@ def run_cli(dataset, stats):
                                              "Invalid season")
                     filtered_dataframe = dataset.filter_by_season(season)
                     graph_title = f"{season} (all years)"
+                elif filter_choice == 7:
+                    from weather_stats import prediction
+                    print("Weather Prediction feature is currently in beta and not fully implemented. Use with caution.")
+                    prediction_date = ask_until_valid("Enter prediction date (YYYY-MM-DD): ",
+                                                      lambda s: datetime.datetime.strptime(s, "%Y-%m-%d").date(),
+                                                      None,
+                                                      "Invalid date")
+                    predictor, mean_error = prediction.new_prediction(dataset, user_choice, prediction_date)
+                    print(f"The average temperature in {user_choice} on {prediction_date} is likely to be around {round(predictor, 2)}°C (+-{round(mean_error, 2)}°)")
+                    continue
+
                 # Return to city selection
                 elif filter_choice == 0:
                     break
